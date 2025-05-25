@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>CrimeTracker Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">CrimeTracker Client</h1>
+
+    <!-- Navigation Menu -->
+    <nav class="mb-4 d-flex gap-2">
+        <button class="btn btn-outline-primary" onclick="showSection('add-criminal-section')">Add Criminal</button>
+        <button class="btn btn-outline-secondary" onclick="showSection('search-criminals-section')">Search Criminals</button>
+    </nav>
+
+    <!-- Add Criminal Section -->
+    <section id="add-criminal-section" class="hidden">
+        <h2 class="mb-3">Add a New Criminal</h2>
+        <form id="add-criminal-form" class="d-flex flex-column gap-3">
+            <div>
+                <label for="criminal-name" class="form-label">Criminal Name</label>
+                <input type="text" id="criminal-name" name="criminalName" class="form-control" required minlength="3" maxlength="100" />
+            </div>
+
+            <div>
+                <label for="age" class="form-label">Age</label>
+                <input type="number" id="age" name="age" class="form-control" min="18" required />
+            </div>
+
+            <div>
+                <label for="address" class="form-label">Address</label>
+                <input type="text" id="address" name="address" class="form-control" required minlength="3" maxlength="100" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Criminal</button>
+        </form>
+        <div id="add-criminal-result" class="mt-3"></div>
+    </section>
+
+    <!-- Search Criminals Section -->
+    <section id="search-criminals-section" class="hidden">
+        <h2 class="mb-3">Search Criminals</h2>
+        <input type="text" id="search-term" class="form-control mb-3" placeholder="Type a criminal's name..." />
+        <div id="search-results"></div>
+    </section>
+</div>
+
+<!-- SPA logic -->
+<script>
+    function showSection(id) {
+        document.querySelectorAll("section").forEach(section => {
+            section.classList.add("hidden");
+        });
+        document.getElementById(id).classList.remove("hidden");
+    }
+    //
+    // // Show default section on load
+    // document.addEventListener("DOMContentLoaded", () => {
+    //     showSection("add-criminal-section");
+    // });
+</script>
+</body>
+</html>

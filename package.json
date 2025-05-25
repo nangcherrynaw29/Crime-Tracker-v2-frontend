@@ -1,0 +1,25 @@
+{
+    "name": "crimeTracker-client",
+    "version": "1.0.0",
+    "license": "MIT",
+    "type": "module",
+    "private": true,
+    "devDependencies": {
+        "css-loader": "^7.1.2",
+        "html-webpack-plugin": "^5.6.3",
+        "mini-css-extract-plugin": "^2.9.2",
+        "sass": "^1.89.0",
+        "sass-loader": "^16.0.5",
+        "webpack": "^5.99.8",
+        "webpack-cli": "^5.1.4",
+        "webpack-dev-server": "^5.2.1"
+    },
+    "scripts": {
+        "build": "webpack",
+        "start": "webpack serve"
+    },
+    "dependencies": {
+        "bootstrap": "^5.3.6",
+        "bootswatch": "^5.3.6"
+    }
+}

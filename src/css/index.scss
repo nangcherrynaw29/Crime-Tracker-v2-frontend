@@ -1,0 +1,45 @@
+@import 'variables';
+
+@import "bootswatch/dist/vapor/variables";
+@import "bootstrap/scss/bootstrap";
+@import "bootswatch/dist/vapor/bootswatch";
+
+
+#add-criminal-form {
+
+  div {
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    input {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 5px rgba($primary, 0.4);
+      }
+    }
+  }
+
+  button {
+    align-self: flex-start;
+    background-color: $primary;
+
+    font-weight: bold;
+    cursor: pointer ;
+
+
+    &:hover {
+      background-color: darken($primary, 9%);
+    }
+  }
+}
+
+.hidden{
+  display: none;
+}
