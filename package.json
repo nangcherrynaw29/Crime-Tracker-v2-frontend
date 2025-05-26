@@ -16,7 +16,10 @@
     },
     "scripts": {
         "build": "webpack",
-        "start": "webpack serve"
+        "start": "webpack serve",
+        "lint": "eslint . --ext .js,.ts",
+        "lint:fix": "eslint . --ext .js,.ts --fix",
+        "format": "dprint fmt"
     },
     "dependencies": {
         "bootstrap": "^5.3.6",

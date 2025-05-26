@@ -1,7 +1,7 @@
 const API_URL = 'http://localhost:8080/api';
 
-export async function searchByCriminalName(query) {
-    const url = `${API_URL}/criminals?query=${encodeURIComponent(query)}`;
+export async function searchByCrimeName(query) {
+    const url = `${API_URL}/crimes?query=${encodeURIComponent(query)}`;
 
     const response = await fetch(url, {
         headers: {

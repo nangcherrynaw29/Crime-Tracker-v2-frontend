@@ -1,4 +1,4 @@
-import {addCriminal, searchByCriminalName} from './crime-client.js';
+import {addCriminal, searchByCrimeName} from './crime-client.js';
 
 const searchInput = document.getElementById('search-term');
 const resultsDiv = document.getElementById('search-results');
@@ -14,26 +14,26 @@ searchInput.addEventListener('input', () => {
             return;
         }
 
-        const criminals = await searchByCriminalName(query);
+        const crimes = await searchByCrimeName(query);
 
-        if (!criminals || criminals.length === 0) {
-            resultsDiv.textContent = 'No criminals found.';
+        if (!crimes || crimes.length === 0) {
+            resultsDiv.textContent = 'No crimes found.';
         } else {
             resultsDiv.innerHTML = `
     <table class="table table-bordered">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Address</th>
+                <th>Crime Name </th>
+                <th>Number of victims</th>
+                <th>Severity Level</th>
             </tr>
         </thead>
         <tbody>
-            ${criminals.map(c => `
+            ${crimes.map(c => `
                 <tr>
-                    <td>${c.name}</td>
-                    <td>${c.age}</td>
-                    <td>${c.address}</td>
+                    <td>${c.crimeName}</td>
+                    <td>${c.numberOfVictims}</td>
+                    <td>${c.severityLevel}</td>
                 </tr>
             `).join('')}
         </tbody>
@@ -43,7 +43,7 @@ searchInput.addEventListener('input', () => {
         }
     }, 300);
 });
-
+//add
 document.getElementById('add-criminal-form').addEventListener('submit', async (event) => {
     event.preventDefault();
 
