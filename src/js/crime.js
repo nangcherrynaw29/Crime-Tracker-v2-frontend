@@ -64,6 +64,6 @@ document.getElementById('add-criminal-form').addEventListener('submit', async (e
         }
     } catch (error) {
         console.error(error);
-        resultDiv.textContent = 'An error occurred. Please try again.';
+        resultDiv.textContent = 'An error occurred. Please try again with valid inputs.';
     }
 });
